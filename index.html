@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keerthana | Portfolio</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<style>
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #0f172a;
+    color: white;
+    overflow-x: hidden;
+}
+
+.navbar {
+    background: rgba(0,0,0,0.8);
+}
+
+.hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(135deg,#6366f1,#06b6d4);
+}
+
+.hero h1 {
+    font-size: 3rem;
+    font-weight: 700;
+}
+
+.typing {
+    border-right: 3px solid white;
+    white-space: nowrap;
+    overflow: hidden;
+    display: inline-block;
+}
+
+.btn-custom {
+    background: white;
+    color: black;
+    border-radius: 25px;
+    padding: 10px 25px;
+}
+
+.section {
+    padding: 80px 0;
+}
+
+.card {
+    background: #1e293b;
+    border: none;
+    border-radius: 20px;
+    color: white;
+    transition: 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+h2 {
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+footer {
+    background: black;
+    text-align: center;
+    padding: 20px;
+}
+
+/* floating animation */
+.floating {
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<div class="container">
+<a class="navbar-brand" href="#">Keerthana</a>
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="nav">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+<li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+<li class="nav-item"><a class="nav-link" href="#project">Project</a></li>
+<li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+</ul>
+</div>
+</div>
+</nav>
+
+<section class="hero">
+<div>
+<h1 class="floating">Hi, I'm Keerthana 👋</h1>
+<p class="typing" id="typing"></p>
+<button class="btn btn-custom mt-3" onclick="scrollToSection()">Explore</button>
+</div>
+</section>
+
+<section id="about" class="section text-center" data-aos="fade-up">
+<div class="container">
+<h2>About Me</h2>
+<p>I am a B.Tech CSE student passionate about coding, problem solving and building real-world applications.</p>
+</div>
+</section>
+
+<section id="skills" class="section" data-aos="zoom-in">
+<div class="container">
+<h2 class="text-center">Skills</h2>
+<div class="row g-4">
+<div class="col-md-3"><div class="card p-4 text-center">C</div></div>
+<div class="col-md-3"><div class="card p-4 text-center">Python</div></div>
+<div class="col-md-3"><div class="card p-4 text-center">HTML</div></div>
+<div class="col-md-3"><div class="card p-4 text-center">CSS & JS</div></div>
+</div>
+</div>
+</section>
+
+<section id="project" class="section text-center" data-aos="fade-right">
+<div class="container">
+<h2>Project</h2>
+<div class="card p-4">
+<h5>Medical Reminder App</h5>
+<p>Responsive app to schedule medicines with reminders.</p>
+</div>
+</div>
+</section>
+
+<section id="contact" class="section text-center" data-aos="fade-left">
+<div class="container">
+<h2>Contact</h2>
+<p>rasamsettykeerthana@gmail.com</p>
+<button class="btn btn-custom" onclick="showMsg()">Say Hello</button>
+</div>
+</section>
+
+<footer>
+<p>© 2026 Keerthana</p>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+AOS.init();
+
+function scrollToSection(){
+    document.getElementById('about').scrollIntoView({behavior:'smooth'});
+}
+
+function showMsg(){
+    alert("Thanks for visiting! 😊");
+}
+
+// typing animation
+const text = "Aspiring Software Engineer | Web Developer";
+let i = 0;
+function typeEffect(){
+    if(i < text.length){
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeEffect, 50);
+    }
+}
+window.onload = typeEffect;
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
